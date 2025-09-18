@@ -19,7 +19,6 @@ import {
   TableRow,
 } from '@/components/ui/table';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
-import { getAssignmentSuggestions } from '@/lib/actions';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { Badge } from '@/components/ui/badge';
 import { Lightbulb, Loader2, ServerCrash } from 'lucide-react';
@@ -38,17 +37,17 @@ export function AssignmentManager({
   const [isPending, startTransition] = useTransition();
 
   const handleSuggest = () => {
-    setError(null);
-    setSuggestions([]);
-    startTransition(async () => {
-      const result = await getAssignmentSuggestions(drivers, vehicles);
-      if (result.error) {
-        setError(result.error);
-      }
-      if (result.suggestions) {
-        setSuggestions(result.suggestions);
-      }
-    });
+    // AI functionality is temporarily disabled.
+    setError("AI suggestion feature is temporarily disabled due to dependency issues.");
+    // startTransition(async () => {
+    //   const result = await getAssignmentSuggestions(drivers, vehicles);
+    //   if (result.error) {
+    //     setError(result.error);
+    //   }
+    //   if (result.suggestions) {
+    //     setSuggestions(result.suggestions);
+    //   }
+    // });
   };
 
   const handleAssign = (driverId: string, vehicleId: string) => {
@@ -70,22 +69,11 @@ export function AssignmentManager({
           </CardDescription>
         </CardHeader>
         <CardContent className="text-center">
-          <Button onClick={handleSuggest} disabled={isPending || availableDrivers.length === 0 || availableVehicles.length === 0} className="bg-accent text-accent-foreground hover:bg-accent/90">
-            {isPending ? (
-              <>
-                <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                Generating...
-              </>
-            ) : (
-              <>
-                <Lightbulb className="mr-2 h-4 w-4" />
-                Suggest Assignments
-              </>
-            )}
+          <Button onClick={handleSuggest} disabled={true}>
+            <Lightbulb className="mr-2 h-4 w-4" />
+            Suggest Assignments (Disabled)
           </Button>
-          {(availableDrivers.length === 0 || availableVehicles.length === 0) && !isPending && (
-            <p className="text-sm text-muted-foreground mt-2">No available drivers or vehicles for new assignments.</p>
-          )}
+           <p className="text-sm text-muted-foreground mt-2">AI suggestions are temporarily unavailable.</p>
         </CardContent>
       </Card>
 
@@ -99,7 +87,7 @@ export function AssignmentManager({
       {error && (
         <Alert variant="destructive">
           <ServerCrash className="h-4 w-4" />
-          <AlertTitle>Error</AlertTitle>
+          <AlertTitle>Feature Unavailable</AlertTitle>
           <AlertDescription>{error}</AlertDescription>
         </Alert>
       )}
